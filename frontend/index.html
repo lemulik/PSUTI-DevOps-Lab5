@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>События Казани — календарь</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <span class="city">Казань</span>
+      <h1>События Казани</h1>
+      <p>Выберите события и скачайте их расписание для своего календаря.</p>
+    </div>
+  </header>
+  <main class="frame layout">
+    <section aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Афиша</h2>
+        <span class="muted">Время Казани</span>
+      </div>
+      <form id="search-form" role="search">
+        <label for="query">Поиск по названию</label>
+        <div class="search-controls">
+          <input id="query" type="search" maxlength="250" placeholder="Например, концерт">
+          <button type="submit">Найти</button>
+        </div>
+      </form>
+      <p id="catalog-status" class="muted" role="status">Загружаем события…</p>
+      <button id="retry" type="button" class="secondary" hidden>Повторить загрузку</button>
+      <ul id="events" class="events"></ul>
+      <nav id="pagination" class="pagination" aria-label="Страницы афиши" hidden>
+        <button id="previous" type="button" class="secondary">Назад</button>
+        <span id="page-label"></span>
+        <button id="next" type="button" class="secondary">Далее</button>
+      </nav>
+    </section>
+    <aside class="selection" aria-labelledby="selection-title">
+      <div class="section-head">
+        <h2 id="selection-title" tabindex="-1">Мой календарь</h2>
+        <span id="count" class="count" aria-label="Выбрано событий" aria-live="polite">0</span>
+      </div>
+      <p id="empty" class="muted">Отметьте события в афише.</p>
+      <ul id="selected-events"></ul>
+      <button id="download" type="button" class="download" disabled>Скачать календарь .ics</button>
+      <p id="export-status" class="muted" role="status"></p>
+    </aside>
+  </main>
+</body>
+</html>
