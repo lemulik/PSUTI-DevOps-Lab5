@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgis/postgis:17-3.6
+    environment:
+      POSTGRES_DB: kazan_events
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lab5-demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "kazan_events"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    image: ghcr.io/nelkor/kazan-events:latest
+    environment:
+      PG_HOST: db
+      PG_PORT: "5432"
+      PG_DB_NAME: kazan_events
+      PG_USER_NAME: postgres
+      PG_USER_PASSWORD: ${DB_PASSWORD:-lab5-demo}
+      SEED_MODE: sample
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8095:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
